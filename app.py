@@ -96,13 +96,14 @@ st.markdown("""
 st.title("🎓 Student Score Predictor")
 
 st.markdown(
-    '<p class="subtitle">✨ Predict academic performance using Machine Learning ✨</p>',
+    '<p class="subtitle">Predict academic performance using Machine Learning</p>',
     unsafe_allow_html=True
 )
 
+
 # ---------------- INPUT SECTION ----------------
 st.markdown(
-    '<p class="section-title">📝 Enter Student Details</p>',
+    '<p class="section-title">Enter Student Details</p>',
     unsafe_allow_html=True
 )
 
@@ -110,7 +111,7 @@ col1, col2 = st.columns(2)
 
 with col1:
     study_hours = st.number_input(
-        "📚 Study Hours",
+        "Study Hours",
         min_value=0.0,
         max_value=24.0,
         value=6.0
@@ -118,14 +119,14 @@ with col1:
 
 with col2:
     attendance = st.number_input(
-        "🏫 Attendance (%)",
+        "Attendance (%)",
         min_value=0.0,
         max_value=100.0,
         value=85.0
     )
 
 previous_score = st.number_input(
-    "📊 Previous Score",
+    "Previous Score",
     min_value=0.0,
     max_value=100.0,
     value=72.0
@@ -133,9 +134,11 @@ previous_score = st.number_input(
 
 st.write("")
 
-# ---------------- PREDICTION ----------------
-if st.button("✨ Predict Result"):
 
+# ---------------- PREDICTION ----------------
+if st.button("Predict Result"):
+
+    # Create input data
     new_student = pd.DataFrame(
         [[study_hours, attendance, previous_score]],
         columns=[
@@ -145,40 +148,77 @@ if st.button("✨ Predict Result"):
         ]
     )
 
+    # Make prediction
     prediction = model.predict(new_student)[0]
 
+    # Get prediction probabilities
     probabilities = model.predict_proba(new_student)[0]
 
     prediction_index = list(model.classes_).index(prediction)
     confidence = probabilities[prediction_index] * 100
 
+
+    # ---------------- DISPLAY RESULT ----------------
     if prediction == "PASS":
+
         st.markdown(f"""
         <div class="result-card">
             <div class="result-title">PREDICTION RESULT</div>
-            <div class="prediction-pass">🎉 PASS</div>
+            <div class="prediction-pass">PASS</div>
             <div class="confidence">
-                🤖 Model Confidence: {confidence:.2f}%
+                Model Confidence: {confidence:.2f}%
             </div>
         </div>
         """, unsafe_allow_html=True)
 
     else:
+
         st.markdown(f"""
         <div class="result-card">
             <div class="result-title">PREDICTION RESULT</div>
-            <div class="prediction-fail">📚 KEEP TRYING</div>
+            <div class="prediction-fail">KEEP TRYING</div>
             <div class="confidence">
-                🤖 Model Confidence: {confidence:.2f}%
+                Model Confidence: {confidence:.2f}%
             </div>
         </div>
         """, unsafe_allow_html=True)
+
+
+    # ---------------- PERFORMANCE SUGGESTIONS ----------------
+    suggestions = []
+
+    if study_hours < 4:
+        suggestions.append(
+            "Try increasing your daily study hours to improve understanding."
+        )
+
+    if attendance < 75:
+        suggestions.append(
+            "Improving your attendance can help you keep up with coursework."
+        )
+
+    if previous_score < 50:
+        suggestions.append(
+            "Review weak topics from previous examinations and practice regularly."
+        )
+
+    if not suggestions:
+        suggestions.append(
+            "Your current performance indicators look positive. Maintain consistent study habits."
+        )
+
+
+    # ---------------- DISPLAY SUGGESTIONS ----------------
+    st.subheader("Improvement Suggestions")
+
+    for suggestion in suggestions:
+        st.write("•", suggestion)
 
 
 # ---------------- FOOTER ----------------
 st.markdown("---")
 
 st.markdown(
-    "<center>🌸 Built with Python, Streamlit & Machine Learning 🌸</center>",
+    "<center>Built with Python, Streamlit & Machine Learning</center>",
     unsafe_allow_html=True
 )

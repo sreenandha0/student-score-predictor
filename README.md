@@ -113,7 +113,7 @@ The current model is trained on a small sample dataset created for learning and 
 
 ## Author
 
-Nandhana
+Sreenandha
 
 ---
 
