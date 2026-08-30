@@ -2,90 +2,67 @@
 
 A Machine Learning web application that predicts whether a student is likely to **PASS or FAIL** based on academic information.
 
-The application uses a **Logistic Regression model** and provides both the predicted result and the model's confidence level.
+The application uses a **Logistic Regression classification model** and provides a predicted result, model confidence, and personalized improvement suggestions.
+
+## Live Demo
+
+[Open the Student Score Predictor](https://academic-outcome-predictor.streamlit.app/)
 
 ## Features
 
-* Predicts PASS or FAIL
-* Uses Study Hours
-* Uses Attendance Percentage
-* Uses Previous Score
-* Displays model confidence
-* Simple and user-friendly Streamlit interface
-* Modern user interface
+- Predicts whether a student is likely to PASS or FAIL
+- Uses Study Hours as an input feature
+- Uses Attendance Percentage as an input feature
+- Uses Previous Score as an input feature
+- Displays model confidence
+- Provides personalized improvement suggestions
+- Simple and user-friendly Streamlit interface
+- Responsive and modern user interface
 
-## Machine Learning Model
+## Machine Learning Models Evaluated
 
-The project uses:
+The following classification algorithms were evaluated:
 
-* Logistic Regression
-* Train-Test Split
-* Classification
-* Prediction Probability
+- Logistic Regression
+- Decision Tree Classifier
+- Random Forest Classifier
 
-### Input Features
+### Model Evaluation
 
-| Feature        | Description                    |
-| -------------- | ------------------------------ |
-| Study Hours    | Number of hours spent studying |
-| Attendance     | Student attendance percentage  |
-| Previous Score | Previous academic score        |
+The models were evaluated using:
 
-### Output
+- Train-Test Split
+- Accuracy Score
+- Classification Report
+- Confusion Matrix
+- 5-Fold Cross-Validation
 
-* PASS
-* FAIL
+| Model | Test Accuracy | Average Cross-Validation Accuracy |
+|---|---:|---:|
+| Logistic Regression | 100% | 85% |
+| Decision Tree | 100% | 85% |
+| Random Forest | 100% | 85% |
 
-## Technologies Used
+All three models achieved the same performance on the available dataset.
 
-* Python
-* Pandas
-* Scikit-learn
-* Streamlit
-* Joblib
-* Matplotlib
+**Logistic Regression was selected as the final model because it is simple, interpretable, and suitable for this binary classification problem.**
 
-## Project Structure
+## Input Features
 
-```text
-student-score-predictor/
-│
-├── app.py
-├── student_data.csv
-├── student_score_model.pkl
-├── student_score_predictor.ipynb
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+| Feature | Description |
+|---|---|
+| Study Hours | Number of hours spent studying |
+| Attendance | Student attendance percentage |
+| Previous Score | Previous academic score |
 
-## How to Run the Project
+## Output
 
-### 1. Clone the repository
+The application predicts:
 
-```bash
-git clone YOUR_REPOSITORY_URL
-```
+- PASS
+- FAIL
 
-### 2. Navigate to the project folder
-
-```bash
-cd student-score-predictor
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the application
-
-```bash
-python -m streamlit run app.py
-```
-
-The application will open in your browser.
+It also displays the model's confidence level and provides improvement suggestions based on the entered student information.
 
 ## How It Works
 
@@ -101,20 +78,5 @@ Logistic Regression Model
 PASS / FAIL Prediction
       ↓
 Model Confidence
-```
-
-## Interface
-
-The application provides a simple interface where users can enter student details and receive an instant prediction.
-
-## Note
-
-The current model is trained on a small sample dataset created for learning and demonstration purposes. Therefore, the prediction confidence should not be interpreted as real-world academic certainty.
-
-## Author
-
-Sreenandha
-
----
-
-Built using Python and Machine Learning.
+      ↓
+Improvement Suggestions
